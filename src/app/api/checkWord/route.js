@@ -1,17 +1,6 @@
-import NSpell from "nspell";
-import path from 'path';
-import fs from 'node:fs/promises'
-
+import { spellCheck } from "@/utils/spell";
 import { getWordBySessionId } from "./words";
 import { errorResponse, jsonResponse, optionsResponse } from "@/utils/api";
-
-const spellCheck = async (word) => {
-  const aff = await fs.readFile(path.join(process.cwd(), 'public/index.aff'));
-  const dic = await fs.readFile(path.join(process.cwd(), 'public/index.dic'));
-
-  const spell = NSpell(aff, dic);
-  return spell.correct(word);
-}
 
 const solutionWithLetter = (letter, index, currentWord) => {
   if (currentWord[index] === letter) {
